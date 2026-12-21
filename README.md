@@ -69,3 +69,23 @@ A larger and more varied training set (for example EyePACS, subject to its terms
 ## Disclaimer
 
 Screening-support prototype only. Not a diagnosis. A qualified clinician must review the result.
+
+## Architecture
+
+![RetinaSense AI Architecture](docs/architecture.png)
+
+## Validation vs. External Test Summary
+
+![Validation and External Test Metrics](docs/validation_metrics.png)
+
+### Evaluation Caveats & Limitations
+
+1. **APTOS 2019 threshold-tuning caveat (optimistic validation scores):**
+   - Validation was run on a single patient-grouped fold (`StratifiedGroupKFold`, `n = 733`) from APTOS 2019.
+   - Ordinal cut-points (`[0.60, 1.075, 2.80, 3.425]`) were tuned directly on this same validation fold to maximize QWK. As a result, the reported APTOS metrics (`QWK 0.929`, `5-class acc 0.820`, `within-1 0.981`, `referable sensitivity 0.978`, `specificity 0.908`) are **optimistic** and should not be treated as unbiased test performance.
+2. **IDRiD external test limitations (`n = 103`):**
+   - Using thresholds fixed from APTOS validation, performance dropped noticeably on IDRiD (`QWK 0.624`, `5-class acc 0.476`, `within-1 0.816`, `referable sensitivity 0.812`, `specificity 0.897`), missing roughly **1 in 5 referable cases**.
+   - The `Mild` class contains only **5 images**, making per-class metrics noisy.
+   - IDRiD has subsequently been used for development checks, so it is **no longer a clean held-out test set**.
+   - Scores rank severity moderately well (`Spearman 0.685`), but cut-points do not transfer reliably across datasets/lighting.
+   - There has been **no prospective or clinical validation**; this repo is a research/screening-support prototype only.
